@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Greater Masaka City — Mukisa</title>
 <meta name="description" content="Greater Masaka City — the Mukisa Group's economic city and the world's No.1 economic city.">
@@ -11,6 +18,7 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand"><span class="mark">M</span> MUKISA</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">&#9789;</span></button>
     <button class="nav-toggle" aria-label="Menu">☰</button>
     <div class="nav-links">
       <a href="index.html" class="">Home</a>
@@ -19,6 +27,7 @@
       <a href="companies.html" class="">Companies</a>
       <a href="city.html" class="active">Greater Masaka City</a>
       <a href="ranking.html" class="">Wealth Index</a>
+      <a href="empire/index.html">Empire Console</a>
     </div>
   </div>
 </nav>
@@ -112,6 +121,8 @@
     </div>
   </div>
 </footer>
+<script src="empire-data.js"></script>
+<script src="empire-live.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

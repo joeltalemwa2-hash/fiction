@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Empire Console — Mukisa</title>
+<meta name="description" content="Manage KMI, CMI, M Enterprises, Mukisa Sisters and Mukisa Group, and watch the family's net worth update live.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="empire.css">
+</head>
+<body class="empire-app">
+
+<div class="ticker-wrap"><div class="ticker-track" id="tickerTrack">Loading the ledger…</div></div>
+<div class="app-topbar">
+  <div class="app-topbar-stat">
+    <div class="app-topbar-label">Combined Empire</div>
+    <div class="app-topbar-value" id="topEmpireValue">$0</div>
+  </div>
+  <div class="app-topbar-stat">
+    <div class="app-topbar-label">Holdings</div>
+    <div class="app-topbar-value">5</div>
+  </div>
+  <div class="app-topbar-stat">
+    <a class="app-backlink" href="../index.html">← Mukisa.com</a>
+  </div>
+</div>
+
+<!-- EMPIRE TAB -->
+<div class="tab-content active" id="tab-empire">
+  <div class="install-banner" id="installBanner">
+    <p><strong>Install this console</strong> — run the empire from your home screen, offline.</p>
+    <div style="display:flex;gap:8px;">
+      <button class="go" id="installBtn" type="button">Install</button>
+      <button class="no" id="installDismiss" type="button">Not now</button>
+    </div>
+  </div>
+
+  <div class="fortune-hero">
+    <div class="fortune-label">Combined Family Net Worth</div>
+    <div class="fortune-value" id="fortuneDisplay">$0</div>
+    <div class="fortune-sub" id="fortuneSub">9 members · 5 holdings</div>
+  </div>
+
+  <div class="emp-section-heading">Your Companies</div>
+  <div id="companyGrid"></div>
+</div>
+
+<!-- LEDGER TAB -->
+<div class="tab-content" id="tab-ledger">
+  <h2 class="page-title">Ledger</h2>
+  <p class="page-sub">Ranked by net worth · updates the moment you make a move</p>
+  <div class="bl-title">Mukisa Family</div>
+  <div class="bl-sub">Nine members, one empire</div>
+  <div id="billionairesList"></div>
+  <a class="bl-cta" href="../ranking.html">See the full Wealth Index, real-world entries included →</a>
+  <div class="bl-disclaimer">Figures shown here are this console's own — company equity plus
+  each member's flat 10% stake in Mukisa Group. Managing a company updates these instantly.</div>
+</div>
+
+<!-- SHOP TAB -->
+<div class="tab-content" id="tab-shop">
+  <h2 class="page-title">Shop</h2>
+  <p class="page-sub">Buy for a family member — it lands on their profile page instantly.</p>
+
+  <div class="shop-owner-row" id="shopOwnerRow"></div>
+  <div class="shop-budget-bar" id="shopBudgetBar"></div>
+
+  <div class="shop-cat-row" id="shopCatRow"></div>
+  <div id="shopItemGrid"></div>
+
+  <div class="emp-section-heading">Recently Purchased</div>
+  <div id="shopReceipt"></div>
+  <div class="reset-wrap" style="margin-top:6px;">
+    <button class="reset-btn" id="returnItemsBtn" type="button">Return All Items For This Owner</button>
+  </div>
+
+  <div class="empire-note">
+    Each family member has their own shopping budget — 1% of their current net
+    worth, shared across every category. Grow their company in the Empire tab
+    to unlock more. Purchases show up immediately on that member's own page,
+    right below their published Lifestyle figures.
+  </div>
+</div>
+
+<!-- SESSION TAB -->
+<div class="tab-content" id="tab-session">
+  <h2 class="page-title">Session</h2>
+  <div class="welcome-back" id="welcomeBack" style="display:none;">
+    <div class="welcome-back-card" id="welcomeBackText"></div>
+  </div>
+  <p class="page-sub">This device only. Nothing you do here is submitted anywhere.</p>
+
+  <div class="emp-section-heading">Go To</div>
+  <div class="session-link-row">
+    <a class="session-link" href="../ranking.html"><span>Wealth Index (with real-world ranking)</span><span class="arrow">→</span></a>
+    <a class="session-link" href="../family.html"><span>Meet the Family</span><span class="arrow">→</span></a>
+    <a class="session-link" href="../companies.html"><span>Company Records</span><span class="arrow">→</span></a>
+    <a class="session-link" href="../index.html"><span>Back to Mukisa.com</span><span class="arrow">→</span></a>
+  </div>
+
+  <div class="emp-section-heading">Danger Zone</div>
+  <div class="reset-wrap">
+    <button class="reset-btn" id="resetAllBtn" type="button">Reset Entire Empire (erase session)</button>
+  </div>
+  <div class="save-status">Progress saves automatically on this device</div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-btn active" data-tab="empire" type="button"><span class="nav-icon">🏛️</span>Empire</button>
+  <button class="nav-btn" data-tab="ledger" type="button"><span class="nav-icon">🏆</span>Ledger</button>
+  <button class="nav-btn" data-tab="shop" type="button"><span class="nav-icon">🛍️</span>Shop</button>
+  <button class="nav-btn" data-tab="session" type="button"><span class="nav-icon">⚙️</span>Session</button>
+</div>
+
+<div class="shop-toast" id="shopToast"></div>
+
+<script src="../empire-data.js"></script>
+<script src="shop-catalog.js"></script>
+<script src="app.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>

@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wealth Index — Mukisa</title>
 <meta name="description" content="The Mukisa Global Wealth Index — all nine family members ranked by net worth.">
@@ -19,6 +26,7 @@
       <a href="companies.html" class="">Companies</a>
       <a href="city.html" class="">Greater Masaka City</a>
       <a href="ranking.html" class="active">Wealth Index</a>
+      <a href="empire/index.html">Empire Console</a>
     </div>
   </div>
 </nav>
@@ -27,22 +35,28 @@
   <div class="hero-inner">
     <div class="eyebrow">Mukisa Global Wealth Index</div>
     <h1>The family's own ledger,<br>ranked.</h1>
-    <p class="lede">This index tracks only the nine members of the Mukisa family, valued by
-    company equity, career earnings and each member's 10% stake in Mukisa Group. It is
-    the family's internal ranking, kept separate from any outside publication's list of
-    the continent's wealthiest people — a different ledger, for a different purpose.</p>
+    <p class="lede">Valued by company equity, career earnings and each member's 10% stake
+    in Mukisa Group, then set against three different backdrops: the family on its own,
+    against Africa's real wealthiest, and against the world's. After M AI's breakout,
+    that third comparison stopped being close — Noah Mukisa's fortune alone now exceeds
+    every other name on the World tab combined. It is still the family's own ranking,
+    kept separate from any outside publication's list — a different ledger, for a
+    different purpose.</p>
+    <p data-mk-live-badge style="display:none;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.05em;color:var(--gold-soft);">
+      ● LIVE — figures below reflect your Empire Console session
+    </p>
     <div class="hero-stats">
       <div>
-        <div class="stat-label">Combined Net Worth</div>
-        <span class="ledger big">$312.5B</span>
-      </div>
-      <div>
-        <div class="stat-label">Members Ranked</div>
-        <span class="ledger mid">21</span>
+        <div class="stat-label">Combined Family Net Worth</div>
+        <span class="ledger big" data-mk-family-total>$27.56T</span>
       </div>
       <div>
         <div class="stat-label">Highest Ranked</div>
-        <span class="ledger mid">Keith Mukisa</span>
+        <span class="ledger mid">Noah Mukisa</span>
+      </div>
+      <div>
+        <div class="stat-label">World Rank</div>
+        <span class="ledger mid">#1</span>
       </div>
     </div>
   </div>
@@ -51,44 +65,202 @@
 <section class="section">
   <div class="section-head reveal">
     <div class="eyebrow">Full Ranking</div>
-    <h2>Top 20 Richest Africans</h2>
+    <h2>Three ledgers, one family.</h2>
   </div>
-  <div style="overflow-x:auto;">
-    <table class="rank-table reveal">
-      <thead>
-        <tr><th>Rank</th><th>Member</th><th>Primary Holding</th><th style="text-align:right;">Net Worth</th></tr>
-      </thead>
-      <tbody>
-        
-        <tr>
-          <td class="rank-num gold">01</td>
-          <td>
-            <div class="rank-name"><a href="keith.html">Keith Mukisa</a></div>
-            <div class="rank-co">Ugandan · Founder, KMI · Forward</div>
-          </td>
-          <td class="rank-co">KMI</td>
-          <td class="rank-net"><span class="ledger small">$120.8B</span></td>
-        </tr>
-        <tr>
-          <td class="rank-num gold">02</td>
-          <td>
-            <div class="rank-name"><a href="collin.html">Collin Mukisa</a></div>
-            <div class="rank-co"> Ugandan · Founder, CMI · Family Portfolio Manager</div>
-          </td>
-          <td class="rank-co">CMI</td>
-          <td class="rank-net"><span class="ledger small">$62.5B</span></td>
-        </tr>
-        <tr>
-          <td class="rank-num gold">03</td>
+
+  <div class="rank-tabs reveal" role="tablist">
+    <button class="rank-tab-btn active" data-rank-tab="family" type="button">Family</button>
+    <button class="rank-tab-btn" data-rank-tab="africa" type="button">Africa</button>
+    <button class="rank-tab-btn" data-rank-tab="world" type="button">World</button>
+  </div>
+
+  <div class="rank-tab-panel active" id="rank-panel-family">
+    <p class="lede" style="font-size:0.95rem;margin-bottom:20px;">The nine Mukisa members, ranked
+    against no one but each other.</p>
+    <div style="overflow-x:auto;">
+      <table class="rank-table reveal">
+        <thead>
+          <tr><th>Rank</th><th>Move</th><th>Member</th><th>Primary Holding</th><th style="text-align:right;">Net Worth</th></tr>
+        </thead>
+        <tbody>
+        <tr data-mk-row="noah" data-mk-baserank="1">
+          <td class="rank-num gold">01</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="noah.html">Noah Mukisa</a></div>
             <div class="rank-co">Ugandan · Founder, M Enterprises · Forward</div>
           </td>
           <td class="rank-co">M Enterprises</td>
-          <td class="rank-net"><span class="ledger small">$59.4B</span></td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="noah">$26.76T</span></td>
+        </tr>
+        <tr data-mk-row="keith" data-mk-baserank="2">
+          <td class="rank-num gold">02</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="keith.html">Keith Mukisa</a></div>
+            <div class="rank-co">Ugandan · Founder, KMI · Forward</div>
+          </td>
+          <td class="rank-co">KMI</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="keith">$242.3B</span></td>
+        </tr>
+        <tr data-mk-row="collin" data-mk-baserank="3">
+          <td class="rank-num gold">03</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="collin.html">Collin Mukisa</a></div>
+            <div class="rank-co">Ugandan · Founder, CMI · Family Portfolio Manager</div>
+          </td>
+          <td class="rank-co">CMI</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="collin">$143.2B</span></td>
+        </tr>
+        <tr data-mk-row="doreen" data-mk-baserank="4">
+          <td class="rank-num ">04</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="doreen.html">Doreen Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, The Beauty Garage</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="doreen">$73.7B</span></td>
+        </tr>
+        <tr data-mk-row="rachel" data-mk-baserank="5">
+          <td class="rank-num ">05</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="rachel.html">Rachel Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Cosmetics</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="rachel">$72.8B</span></td>
+        </tr>
+        <tr data-mk-row="sarah" data-mk-baserank="6">
+          <td class="rank-num ">06</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="sarah.html">Sarah Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Fragrance (with LMHV)</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="sarah">$72.6B</span></td>
+        </tr>
+        <tr data-mk-row="faith" data-mk-baserank="7">
+          <td class="rank-num ">07</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="faith.html">Faith Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Ready-to-Wear</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="faith">$72.5B</span></td>
+        </tr>
+        <tr data-mk-row="joseph" data-mk-baserank="8">
+          <td class="rank-num ">08</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="joseph.html">Joseph Mukisa</a></div>
+            <div class="rank-co">Ugandan · Chairman, Mukisa Group</div>
+          </td>
+          <td class="rank-co">Mukisa Group</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="joseph">$56.7B</span></td>
+        </tr>
+        <tr data-mk-row="allen" data-mk-baserank="9">
+          <td class="rank-num ">09</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="allen.html">Allen Mukisa</a></div>
+            <div class="rank-co">Ugandan · Chairwoman, Mukisa Foundation</div>
+          </td>
+          <td class="rank-co">Mukisa Group</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="allen">$56.6B</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="rank-tab-panel" id="rank-panel-africa">
+    <p class="lede" style="font-size:0.95rem;margin-bottom:20px;">The family set against Forbes'
+    real, current list of Africa's wealthiest people.</p>
+    <div style="overflow-x:auto;">
+      <table class="rank-table reveal">
+        <thead>
+          <tr><th>Rank</th><th>Move</th><th>Member</th><th>Primary Holding</th><th style="text-align:right;">Net Worth</th></tr>
+        </thead>
+        <tbody>
+        <tr data-mk-row="noah" data-mk-baserank="1">
+          <td class="rank-num gold">01</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="noah.html">Noah Mukisa</a></div>
+            <div class="rank-co">Ugandan · Founder, M Enterprises · Forward</div>
+          </td>
+          <td class="rank-co">M Enterprises</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="noah">$26.76T</span></td>
+        </tr>
+        <tr data-mk-row="keith" data-mk-baserank="2">
+          <td class="rank-num gold">02</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="keith.html">Keith Mukisa</a></div>
+            <div class="rank-co">Ugandan · Founder, KMI · Forward</div>
+          </td>
+          <td class="rank-co">KMI</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="keith">$242.3B</span></td>
+        </tr>
+        <tr data-mk-row="collin" data-mk-baserank="3">
+          <td class="rank-num gold">03</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="collin.html">Collin Mukisa</a></div>
+            <div class="rank-co">Ugandan · Founder, CMI · Family Portfolio Manager</div>
+          </td>
+          <td class="rank-co">CMI</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="collin">$143.2B</span></td>
+        </tr>
+        <tr data-mk-row="doreen" data-mk-baserank="4">
+          <td class="rank-num ">04</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="doreen.html">Doreen Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, The Beauty Garage</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="doreen">$73.7B</span></td>
+        </tr>
+        <tr data-mk-row="rachel" data-mk-baserank="5">
+          <td class="rank-num ">05</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="rachel.html">Rachel Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Cosmetics</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="rachel">$72.8B</span></td>
+        </tr>
+        <tr data-mk-row="sarah" data-mk-baserank="6">
+          <td class="rank-num ">06</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="sarah.html">Sarah Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Fragrance (with LMHV)</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="sarah">$72.6B</span></td>
+        </tr>
+        <tr data-mk-row="faith" data-mk-baserank="7">
+          <td class="rank-num ">07</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="faith.html">Faith Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Ready-to-Wear</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="faith">$72.5B</span></td>
+        </tr>
+        <tr data-mk-row="joseph" data-mk-baserank="8">
+          <td class="rank-num ">08</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="joseph.html">Joseph Mukisa</a></div>
+            <div class="rank-co">Ugandan · Chairman, Mukisa Group</div>
+          </td>
+          <td class="rank-co">Mukisa Group</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="joseph">$56.7B</span></td>
+        </tr>
+        <tr data-mk-row="allen" data-mk-baserank="9">
+          <td class="rank-num ">09</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="allen.html">Allen Mukisa</a></div>
+            <div class="rank-co">Ugandan · Chairwoman, Mukisa Foundation</div>
+          </td>
+          <td class="rank-co">Mukisa Group</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="allen">$56.6B</span></td>
         </tr>
         <tr>
-          <td class="rank-num ">04</td>
+          <td class="rank-num ">10</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Aliko Dangote</a></div>
             <div class="rank-co">Nigerian · Founder, Dangote Group</div>
@@ -96,8 +268,8 @@
           <td class="rank-co">Dangote Group</td>
           <td class="rank-net"><span class="ledger small">$28.5B</span></td>
         </tr>
-         <tr>
-          <td class="rank-num ">05</td>
+        <tr>
+          <td class="rank-num ">11</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Johann Rupert & family</a></div>
             <div class="rank-co">South African · Chairman, Swiss luxury goods firm · Compaigne Financiere Richemont</div>
@@ -106,43 +278,7 @@
           <td class="rank-net"><span class="ledger small">$16.1B</span></td>
         </tr>
         <tr>
-          <td class="rank-num ">06</td>
-          <td>
-            <div class="rank-name"><a href="doreen.html">Doreen Mukisa</a></div>
-            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, The Beauty Garage</div>
-          </td>
-          <td class="rank-co">Mukisa Sisters</td>
-          <td class="rank-net"><span class="ledger small">$15.6B</span></td>
-        </tr>
-        <tr>
-          <td class="rank-num ">07</td>
-          <td>
-            <div class="rank-name"><a href="rachel.html">Rachel Mukisa</a></div>
-            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Cosmetics</div>
-          </td>
-          <td class="rank-co">Mukisa Sisters</td>
-          <td class="rank-net"><span class="ledger small">$15.0B</span></td>
-        </tr>
-        <tr>
-          <td class="rank-num ">08</td>
-          <td>
-            <div class="rank-name"><a href="sarah.html">Sarah Mukisa</a></div>
-            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Fragrance (with LMHV)</div>
-          </td>
-          <td class="rank-co">Mukisa Sisters</td>
-          <td class="rank-net"><span class="ledger small">$14.9B</span></td>
-        </tr>
-        <tr>
-          <td class="rank-num ">09</td>
-          <td>
-            <div class="rank-name"><a href="faith.html">Faith Mukisa</a></div>
-            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Ready-to-Wear</div>
-          </td>
-          <td class="rank-co">Mukisa Sisters</td>
-          <td class="rank-net"><span class="ledger small">$14.8B</span></td>
-        </tr>
-         <tr>
-          <td class="rank-num ">10</td>
+          <td class="rank-num ">12</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Abdulsamad Rabiu</a></div>
             <div class="rank-co">Nigerian · Founder, BUA Group · Cement production</div>
@@ -150,8 +286,8 @@
           <td class="rank-co">BUA Group</td>
           <td class="rank-net"><span class="ledger small">$11.2B</span></td>
         </tr>
-         <tr>
-          <td class="rank-num ">11</td>
+        <tr>
+          <td class="rank-num ">13</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Nicky Oppenheimer & family</a></div>
             <div class="rank-co">South African · Heir, De Beers · Diamond fortune</div>
@@ -159,8 +295,8 @@
           <td class="rank-co">De Beers</td>
           <td class="rank-net"><span class="ledger small">$10.6B</span></td>
         </tr>
-         <tr>
-          <td class="rank-num ">12</td>
+        <tr>
+          <td class="rank-num ">14</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Nassef Sawiris</a></div>
             <div class="rank-co">Egyptian · Investor, a scion of Egypt's wealthiest family</div>
@@ -168,8 +304,8 @@
           <td class="rank-co">Orascom Construction</td>
           <td class="rank-net"><span class="ledger small">$9.6B</span></td>
         </tr>
-         <tr>
-          <td class="rank-num ">13</td>
+        <tr>
+          <td class="rank-num ">15</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Mike Adenuga</a></div>
             <div class="rank-co">Nigerian · Telecom and oil</div>
@@ -178,7 +314,7 @@
           <td class="rank-net"><span class="ledger small">$6.5B</span></td>
         </tr>
         <tr>
-          <td class="rank-num ">14</td>
+          <td class="rank-num ">16</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Naguib Sawiris</a></div>
             <div class="rank-co">Egyptian · Chairman, Orascom TMT Investments</div>
@@ -186,27 +322,8 @@
           <td class="rank-co">Orascom TMT Investments</td>
           <td class="rank-net"><span class="ledger small">$5.6B</span></td>
         </tr>
-
         <tr>
-          <td class="rank-num ">15</td>
-          <td>
-            <div class="rank-name"><a href="joseph.html">Joseph Mukisa</a></div>
-            <div class="rank-co">Ugandan · Chairman, Mukisa Group</div>
-          </td>
-          <td class="rank-co">Mukisa Group</td>
-          <td class="rank-net"><span class="ledger small">$4.8B</span></td>
-        </tr>
-        <tr>
-          <td class="rank-num ">16</td>
-          <td>
-            <div class="rank-name"><a href="allen.html">Allen Mukisa</a></div>
-            <div class="rank-co">Ugandan · Chairwoman, Mukisa Foundation</div>
-          </td>
-          <td class="rank-co">Mukisa Group</td>
-          <td class="rank-net"><span class="ledger small">$4.7B</span></td>
-        </tr>
-        <tr>
-          <td class="rank-num ">17</td>
+          <td class="rank-num ">17</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Patrice Motsepe</a></div>
             <div class="rank-co">South African · Founder, Chairman African Rainbow Minerals</div>
@@ -215,16 +332,16 @@
           <td class="rank-net"><span class="ledger small">$4.3B</span></td>
         </tr>
         <tr>
-          <td class="rank-num ">18</td>
+          <td class="rank-num ">18</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Mohamed Mansour</a></div>
             <div class="rank-co">Egyptian · Diversity, oversees family conglomerate Mansour Group</div>
           </td>
           <td class="rank-co">Mansour Group</td>
-          <td class="rank-net"><span class="ledger small">$4.0B</span></td>
+          <td class="rank-net"><span class="ledger small">$4B</span></td>
         </tr>
         <tr>
-          <td class="rank-num ">19</td>
+          <td class="rank-num ">19</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Michiel Le Roux</a></div>
             <div class="rank-co">South African · Founder, Capitec Bank</div>
@@ -233,7 +350,7 @@
           <td class="rank-net"><span class="ledger small">$3.8B</span></td>
         </tr>
         <tr>
-          <td class="rank-num ">20</td>
+          <td class="rank-num ">20</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Issad Rebrab</a></div>
             <div class="rank-co">Algerian · founded Cevital - Food and Beverage</div>
@@ -242,7 +359,7 @@
           <td class="rank-net"><span class="ledger small">$3.6B</span></td>
         </tr>
         <tr>
-          <td class="rank-num ">20</td>
+          <td class="rank-num ">21</td><td class="rank-move-cell"></td>
           <td>
             <div class="rank-name"><a href="">Koos Bekker</a></div>
             <div class="rank-co">South African · Media and Entertainment</div>
@@ -250,17 +367,209 @@
           <td class="rank-co">Naspers</td>
           <td class="rank-net"><span class="ledger small">$3.6B</span></td>
         </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-      </tbody>
-    </table>
+  <div class="rank-tab-panel" id="rank-panel-world">
+    <p class="lede" style="font-size:0.95rem;margin-bottom:20px;">The family set against Forbes'
+    real, current top 10 richest people on Earth.</p>
+    <div style="overflow-x:auto;">
+      <table class="rank-table reveal">
+        <thead>
+          <tr><th>Rank</th><th>Move</th><th>Member</th><th>Primary Holding</th><th style="text-align:right;">Net Worth</th></tr>
+        </thead>
+        <tbody>
+        <tr data-mk-row="noah" data-mk-baserank="1">
+          <td class="rank-num gold">01</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="noah.html">Noah Mukisa</a></div>
+            <div class="rank-co">Ugandan · Founder, M Enterprises · Forward</div>
+          </td>
+          <td class="rank-co">M Enterprises</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="noah">$26.76T</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">02</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Elon Musk</a></div>
+            <div class="rank-co">American · CEO, SpaceX & Tesla</div>
+          </td>
+          <td class="rank-co">SpaceX / Tesla</td>
+          <td class="rank-net"><span class="ledger small">$690B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">03</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Larry Page</a></div>
+            <div class="rank-co">American · Cofounder, Google</div>
+          </td>
+          <td class="rank-co">Alphabet</td>
+          <td class="rank-net"><span class="ledger small">$292B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">04</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Jeff Bezos</a></div>
+            <div class="rank-co">American · Founder, Amazon</div>
+          </td>
+          <td class="rank-co">Amazon</td>
+          <td class="rank-net"><span class="ledger small">$278B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">05</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Sergey Brin</a></div>
+            <div class="rank-co">American · Cofounder, Google</div>
+          </td>
+          <td class="rank-co">Alphabet</td>
+          <td class="rank-net"><span class="ledger small">$269B</span></td>
+        </tr>
+        <tr data-mk-row="keith" data-mk-baserank="6">
+          <td class="rank-num ">06</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="keith.html">Keith Mukisa</a></div>
+            <div class="rank-co">Ugandan · Founder, KMI · Forward</div>
+          </td>
+          <td class="rank-co">KMI</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="keith">$242.3B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">07</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Michael Dell</a></div>
+            <div class="rank-co">American · Chairman & CEO, Dell Technologies</div>
+          </td>
+          <td class="rank-co">Dell Technologies</td>
+          <td class="rank-net"><span class="ledger small">$229B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">08</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Mark Zuckerberg</a></div>
+            <div class="rank-co">American · Founder & CEO, Meta</div>
+          </td>
+          <td class="rank-co">Meta</td>
+          <td class="rank-net"><span class="ledger small">$191B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">09</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Jensen Huang</a></div>
+            <div class="rank-co">American · Cofounder & CEO, Nvidia</div>
+          </td>
+          <td class="rank-co">Nvidia</td>
+          <td class="rank-net"><span class="ledger small">$174B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">10</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Larry Ellison</a></div>
+            <div class="rank-co">American · Cofounder, Oracle</div>
+          </td>
+          <td class="rank-co">Oracle</td>
+          <td class="rank-net"><span class="ledger small">$168B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">11</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Bernard Arnault</a></div>
+            <div class="rank-co">French · Chairman & CEO, LVMH</div>
+          </td>
+          <td class="rank-co">LVMH</td>
+          <td class="rank-net"><span class="ledger small">$146B</span></td>
+        </tr>
+        <tr>
+          <td class="rank-num ">12</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="">Warren Buffett</a></div>
+            <div class="rank-co">American · Chairman, Berkshire Hathaway</div>
+          </td>
+          <td class="rank-co">Berkshire Hathaway</td>
+          <td class="rank-net"><span class="ledger small">$145B</span></td>
+        </tr>
+        <tr data-mk-row="collin" data-mk-baserank="13">
+          <td class="rank-num ">13</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="collin.html">Collin Mukisa</a></div>
+            <div class="rank-co">Ugandan · Founder, CMI · Family Portfolio Manager</div>
+          </td>
+          <td class="rank-co">CMI</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="collin">$143.2B</span></td>
+        </tr>
+        <tr data-mk-row="doreen" data-mk-baserank="14">
+          <td class="rank-num ">14</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="doreen.html">Doreen Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, The Beauty Garage</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="doreen">$73.7B</span></td>
+        </tr>
+        <tr data-mk-row="rachel" data-mk-baserank="15">
+          <td class="rank-num ">15</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="rachel.html">Rachel Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Cosmetics</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="rachel">$72.8B</span></td>
+        </tr>
+        <tr data-mk-row="sarah" data-mk-baserank="16">
+          <td class="rank-num ">16</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="sarah.html">Sarah Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Fragrance (with LMHV)</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="sarah">$72.6B</span></td>
+        </tr>
+        <tr data-mk-row="faith" data-mk-baserank="17">
+          <td class="rank-num ">17</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="faith.html">Faith Mukisa</a></div>
+            <div class="rank-co">Ugandan · Co-Founder, Mukisa Sisters · Head, Ready-to-Wear</div>
+          </td>
+          <td class="rank-co">Mukisa Sisters</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="faith">$72.5B</span></td>
+        </tr>
+        <tr data-mk-row="joseph" data-mk-baserank="18">
+          <td class="rank-num ">18</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="joseph.html">Joseph Mukisa</a></div>
+            <div class="rank-co">Ugandan · Chairman, Mukisa Group</div>
+          </td>
+          <td class="rank-co">Mukisa Group</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="joseph">$56.7B</span></td>
+        </tr>
+        <tr data-mk-row="allen" data-mk-baserank="19">
+          <td class="rank-num ">19</td><td class="rank-move-cell"></td>
+          <td>
+            <div class="rank-name"><a href="allen.html">Allen Mukisa</a></div>
+            <div class="rank-co">Ugandan · Chairwoman, Mukisa Foundation</div>
+          </td>
+          <td class="rank-co">Mukisa Group</td>
+          <td class="rank-net"><span class="ledger small" data-mk-member="allen">$56.6B</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="note" style="margin-top:40px;">
     METHODOLOGY — Net worth = primary company equity at each member's ownership
     percentage, plus career earnings/endorsements or oversight value where applicable,
-    plus each member's individual 10% stake in Mukisa Group. Figures are this index's
-    own valuations of Mukisa-family holdings only and are not drawn from, or submitted
-    to, any external rich list.
+    plus each member's individual 10% stake in Mukisa Group. The nine Mukisa figures
+    are this index's own valuations; the Africa and World tabs place them against
+    Forbes' real, publicly reported figures for real people, current as of this
+    writing — those real entries are fixed and don't move. Ranking is live within
+    each tab: the Mukisa rows re-sort by current net worth automatically, including
+    against the real entries, whenever you manage a company in the
+    <a href="empire/index.html" style="border-bottom:1px solid var(--gold);">Empire Console</a> —
+    the Move column shows how far a member has climbed or slipped from their published
+    position in that tab. Reset your session there to return every row to the
+    published baseline.
   </div>
 </section>
 
@@ -300,6 +609,8 @@
     </div>
   </div>
 </footer>
+<script src="empire-data.js"></script>
+<script src="empire-live.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

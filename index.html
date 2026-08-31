@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Mukisa Family — Mukisa</title>
 <meta name="description" content="The Mukisa family — football, mining, technology, beauty and Greater Masaka City.">
@@ -11,6 +18,7 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand"><span class="mark">M</span> MUKISA</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">&#9789;</span></button>
     <button class="nav-toggle" aria-label="Menu">☰</button>
     <div class="nav-links">
       <a href="index.html" class="active">Home</a>
@@ -19,6 +27,7 @@
       <a href="companies.html" class="">Companies</a>
       <a href="city.html" class="">Greater Masaka City</a>
       <a href="ranking.html" class="">Wealth Index</a>
+      <a href="empire/index.html">Empire Console</a>
     </div>
   </div>
 </nav>
@@ -31,10 +40,13 @@
     entertainment and beauty. One city that manufactures for the world. This is the record
     of how a striker's signing bonus became a family's balance sheet — and how that
     balance sheet became Greater Masaka City.</p>
+    <p data-mk-live-badge style="display:none;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.05em;color:var(--gold-soft);margin-top:-8px;">
+      ● LIVE — figures below reflect your Empire Console session
+    </p>
     <div class="hero-stats">
       <div>
         <div class="stat-label">Combined Family Net Worth</div>
-        <span class="ledger big">$312.5B</span>
+        <span class="ledger big" data-mk-family-total>$27.56T</span>
       </div>
       <div>
         <div class="stat-label">Family-Owned Companies</div>
@@ -71,32 +83,32 @@
       <h3>KMI</h3>
       <div class="role">Keith Mukisa · Investments</div>
       <p>Public markets and growth-stage equity. The engine that started it all.</p>
-      <span class="ledger small">$80B</span>
-      <div><a class="card-link" href="companies.html">View company →</a></div>
+      <span class="ledger small" data-mk-co-val="kmi">$144.0B</span>
+      <div><a class="card-link" href="companies.html">View company →</a> <a class="card-link" href="empire/manage.html?co=kmi">Manage →</a></div>
     </div>
     <div class="card reveal">
       <span class="tag">Est. from a weekly transfer</span>
       <h3>CMI</h3>
       <div class="role">Collin Mukisa · Investments</div>
       <p>Mining, mineral refining and civil engineering across Africa.</p>
-      <span class="ledger small">$60B</span>
-      <div><a class="card-link" href="companies.html">View company →</a></div>
+      <span class="ledger small" data-mk-co-val="cmi">$90.0B</span>
+      <div><a class="card-link" href="companies.html">View company →</a> <a class="card-link" href="empire/manage.html?co=cmi">Manage →</a></div>
     </div>
     <div class="card reveal">
       <span class="tag">Est. from a weekly transfer</span>
       <h3>M Enterprises</h3>
       <div class="role">Noah Mukisa · Entertainment &amp; Technology</div>
       <p>Music, film and TV under M Entertainment; AI and manufacturing under M Technologies.</p>
-      <span class="ledger small">$57B</span>
-      <div><a class="card-link" href="companies.html">View company →</a></div>
+      <span class="ledger small" data-mk-co-val="menterprises">$5.00T</span>
+      <div><a class="card-link" href="companies.html">View company →</a> <a class="card-link" href="empire/manage.html?co=menterprises">Manage →</a></div>
     </div>
     <div class="card reveal">
       <span class="tag">Est. from a weekly transfer</span>
       <h3>Mukisa Sisters</h3>
       <div class="role">Doreen, Rachel, Sarah &amp; Faith Mukisa</div>
       <p>Cosmetics, ready-to-wear fashion, fragrance with LMHV, and The Beauty Garage.</p>
-      <span class="ledger small">$50B</span>
-      <div><a class="card-link" href="companies.html">View company →</a></div>
+      <span class="ledger small" data-mk-co-val="sisters">$78.0B</span>
+      <div><a class="card-link" href="companies.html">View company →</a> <a class="card-link" href="empire/manage.html?co=sisters">Manage →</a></div>
     </div>
     <div class="card reveal">
       <span class="tag">The family policy</span>
@@ -104,8 +116,8 @@
       <div class="role">Joseph &amp; Allen Mukisa, Chairman &amp; Chairwoman</div>
       <p>Holds 10% of every family company by policy, and backstops any of them from ever
       going under.</p>
-      <span class="ledger small">$34.7B NAV</span>
-      <div><a class="card-link" href="companies.html">View company →</a></div>
+      <span class="ledger small"><span data-mk-group-nav>$547.2B</span> NAV</span>
+      <div><a class="card-link" href="companies.html">View company →</a> <a class="card-link" href="empire/manage.html?co=group">Manage →</a></div>
     </div>
     <div class="card reveal">
       <span class="tag">Population 7M</span>
@@ -134,7 +146,7 @@
           <div class="role">Father · Chairman, Mukisa Group</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$4.8B</span>
+            <span class="ledger mid" data-mk-member="joseph">$56.7B</span>
           </div>
         </div>
       </a>
@@ -145,7 +157,7 @@
           <div class="role">Mother · Chairwoman, Mukisa Foundation</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$4.7B</span>
+            <span class="ledger mid" data-mk-member="allen">$56.6B</span>
           </div>
         </div>
       </a>
@@ -156,7 +168,7 @@
           <div class="role">1st Born · Co-Founder, Mukisa Sisters · Head, The Beauty Garage</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$15.6B</span>
+            <span class="ledger mid" data-mk-member="doreen">$73.7B</span>
           </div>
         </div>
       </a>
@@ -167,7 +179,7 @@
           <div class="role">1st Born Son · Founder, CMI · Family Portfolio Manager</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$62.5B</span>
+            <span class="ledger mid" data-mk-member="collin">$143.2B</span>
           </div>
         </div>
       </a>
@@ -178,7 +190,7 @@
           <div class="role">3rd Born · Founder, KMI · Forward</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$120.8B</span>
+            <span class="ledger mid" data-mk-member="keith">$242.3B</span>
           </div>
         </div>
       </a>
@@ -189,7 +201,7 @@
           <div class="role">4th Born · Co-Founder, Mukisa Sisters · Head, Cosmetics</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$15.0B</span>
+            <span class="ledger mid" data-mk-member="rachel">$72.8B</span>
           </div>
         </div>
       </a>
@@ -200,7 +212,7 @@
           <div class="role">5th Born · Co-Founder, Mukisa Sisters · Head, Fragrance (with LMHV)</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$14.9B</span>
+            <span class="ledger mid" data-mk-member="sarah">$72.6B</span>
           </div>
         </div>
       </a>
@@ -211,7 +223,7 @@
           <div class="role">6th Born · Co-Founder, Mukisa Sisters · Head, Ready-to-Wear</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$14.8B</span>
+            <span class="ledger mid" data-mk-member="faith">$72.5B</span>
           </div>
         </div>
       </a>
@@ -222,13 +234,37 @@
           <div class="role">Last Born · Founder, M Enterprises · Forward</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$59.4B</span>
+            <span class="ledger mid" data-mk-member="noah">$26.76T</span>
           </div>
         </div>
       </a>
     </div>
     <div style="margin-top:40px;">
       <a href="family.html" class="btn">Meet the full family →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid cols-2" style="align-items:center;gap:40px;">
+    <div class="reveal">
+      <div class="eyebrow">Run It Yourself</div>
+      <h2>Step into the Empire Console.</h2>
+      <p>Pick one of the five family holdings, make the calls a founder would make,
+      and watch the quarter play out — every gain flows straight through to that
+      owner's net worth, and a slice of it ripples out to the rest of the family
+      through Mukisa Group's 10% stake in everything. It's an installable app, so
+      it works like the rest of this site even when you're offline.</p>
+      <div style="margin-top:24px;">
+        <a href="empire/index.html" class="btn dark">Open the Empire Console →</a>
+      </div>
+    </div>
+    <div class="reveal card">
+      <span class="tag">Five holdings, one ledger</span>
+      <h3>What you can manage</h3>
+      <p style="margin-bottom:6px;">KMI · CMI · M Enterprises · Mukisa Sisters · Mukisa Group</p>
+      <p>Each has its own board moves, its own risk, and its own owner watching the
+      number update in real time.</p>
     </div>
   </div>
 </section>
@@ -278,6 +314,8 @@
     </div>
   </div>
 </footer>
+<script src="empire-data.js"></script>
+<script src="empire-live.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

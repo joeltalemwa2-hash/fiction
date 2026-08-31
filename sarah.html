@@ -2,15 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sarah Mukisa — Mukisa</title>
 <meta name="description" content="Sarah Mukisa — profile, story and net worth breakdown.">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-mk-owner="sarah">
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand"><span class="mark">M</span> MUKISA</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">&#9789;</span></button>
     <button class="nav-toggle" aria-label="Menu">☰</button>
     <div class="nav-links">
       <a href="index.html" class="">Home</a>
@@ -19,6 +27,7 @@
       <a href="companies.html" class="">Companies</a>
       <a href="city.html" class="">Greater Masaka City</a>
       <a href="ranking.html" class="">Wealth Index</a>
+      <a href="empire/index.html">Empire Console</a>
     </div>
   </div>
 </nav>
@@ -29,7 +38,7 @@
     <h1>Sarah Mukisa</h1>
     <p class="lede">Age 25 · Co-Founder, Mukisa Sisters · Head, Fragrance (with LMHV)</p>
     <div class="hero-stats">
-      <div><div class="stat-label">Net Worth</div><span class="ledger big">$14.9B</span></div>
+      <div><div class="stat-label">Net Worth</div><span class="ledger big" data-mk-member="sarah">$72.6B</span></div>
       <div><div class="stat-label">Primary Holding</div><span class="ledger mid">Mukisa Sisters</span></div>
       <div><div class="stat-label">Family Rank</div><span class="ledger mid">#6 of 9</span></div>
     </div>
@@ -53,11 +62,11 @@
       <div class="eyebrow">Net Worth Breakdown</div>
       
     <div class="figures">
-      <div class="row"><span>Mukisa Sisters equity (90% ÷ shared where noted)</span><span class="v">$11.25B</span></div>
-      <div class="row"><span>Brand premium</span><span class="v">$0.2B</span></div>
+      <div class="row"><span>Mukisa Sisters equity (90% ÷ shared where noted)</span><span class="v" data-mk-equity="sisters:0.225">$17.55B</span></div>
+      <div class="row"><span>Brand premium</span><span class="v">$0.35B</span></div>
       
-      <div class="row"><span>Mukisa Group stake (10%)</span><span class="v">$3.47B</span></div>
-      <div class="row"><span><strong>Total net worth</strong></span><span class="v"><span class="ledger small">$14.9B</span></span></div>
+      <div class="row"><span>Mukisa Group stake (10%)</span><span class="v" data-mk-group-stake>$54.72B</span></div>
+      <div class="row"><span><strong>Total net worth</strong></span><span class="v"><span class="ledger small" data-mk-member="sarah">$72.6B</span></span></div>
     </div>
       <div class="note" style="margin-top:20px;">
         Figures reflect this family's own valuations — see the
@@ -65,6 +74,65 @@
         for methodology.
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head reveal">
+    <div class="eyebrow">Lifestyle</div>
+    <h2>Where the ledger becomes a life.</h2>
+    <p class="lede">Sarah still keeps the private lifestyle all four sisters chose — but private has never meant modest.</p>
+  </div>
+  <div class="grid cols-2">
+    <div class="reveal card lifestyle-card">
+      <span class="tag">Residence</span>
+      <div class="figures" data-mk-lifestyle-cat="residence" style="margin-top:14px;">
+        <div class="row"><span>The Masaka Residence, Greater Masaka City</span><span class="v">$56M</span></div>
+        <div class="row"><span>Milan Pied-à-terre</span><span class="v">$20M</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+    <div class="reveal card lifestyle-card">
+      <span class="tag">Garage</span>
+      <div class="figures" data-mk-lifestyle-cat="garage" style="margin-top:14px;">
+        <div class="row"><span>Rols-Roice Sveeptale</span><span class="v">$13.5M</span></div>
+        <div class="row"><span>Range Royal Vantor</span><span class="v">$210K</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+    <div class="reveal card lifestyle-card">
+      <span class="tag">Hangar</span>
+      <div class="figures" data-mk-lifestyle-cat="hangar" style="margin-top:14px;">
+        <div class="row"><span>Meridian Air 350</span><span class="v">$21M</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+    <div class="reveal card lifestyle-card">
+      <span class="tag">Harbor</span>
+      <div class="figures" data-mk-lifestyle-cat="harbor" style="margin-top:14px;">
+        <div class="row"><span>Tidewell 90</span><span class="v">$7M</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+    <div class="reveal card lifestyle-card" style="grid-column:1 / -1;">
+      <span class="tag">Collection</span>
+      <div class="figures" data-mk-lifestyle-cat="collection" style="margin-top:14px;">
+        <div class="row"><span>Fine jewelry & rare gemstones</span><span class="v">$12M</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:28px;max-width:none;">
+    <div class="lifestyle-total">
+      <span class="lt-label">Lifestyle Assets, Total</span>
+      <span class="lt-val" data-mk-lifestyle-total>$129.7M</span>
+    </div>
+    Roughly <span data-mk-lifestyle-pct>0.87</span>% of net worth — the rest stays
+    invested in the family's companies and Mukisa Group. These figures don't affect net
+    worth or the Wealth Index, but they do update live — and instantly on this page — when
+    items are bought for Sarah in the
+    <a href="empire/index.html#tab=shop" style="border-bottom:1px solid var(--gold);">Empire Console shop</a>.
+    <span data-mk-lifestyle-live-note style="display:none;color:var(--gold);"></span>
   </div>
 </section>
 
@@ -110,6 +178,8 @@
     </div>
   </div>
 </footer>
+<script src="empire-data.js"></script>
+<script src="empire-live.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

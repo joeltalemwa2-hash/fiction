@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Manage — Empire Console — Mukisa</title>
+<meta name="description" content="Manage a Mukisa company and watch its owner's net worth update live.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="empire.css">
+</head>
+<body class="empire-app" id="manageRoot">
+
+<div class="ticker-wrap"><div class="ticker-track" id="tickerTrack">Loading the ledger…</div></div>
+<div class="app-topbar">
+  <div class="app-topbar-stat">
+    <a class="app-backlink" href="index.html">← Empire</a>
+  </div>
+  <div class="app-topbar-stat">
+    <div class="app-topbar-label" id="coFounded">—</div>
+    <div class="app-topbar-value" id="coName">—</div>
+  </div>
+  <div class="app-topbar-stat">
+    <a class="app-backlink" href="index.html#tab=ledger">Ledger →</a>
+  </div>
+</div>
+
+<div class="tab-content active" style="padding-top:20px;">
+  <div class="install-banner" id="installBanner">
+    <p><strong>Install this console</strong> — manage the empire offline, from your home screen.</p>
+    <div style="display:flex;gap:8px;">
+      <button class="go" id="installBtn" type="button">Install</button>
+      <button class="no" id="installDismiss" type="button">Not now</button>
+    </div>
+  </div>
+
+  <div class="portfolio-hero">
+    <div class="portfolio-hero-head"><span id="coSectorHead">—</span><span id="coFoundedHead">—</span></div>
+    <div class="portfolio-hero-body">
+      <div class="portfolio-hero-label">Current Valuation</div>
+      <div class="portfolio-hero-value" id="coValuation">—</div>
+      <div class="portfolio-hero-owners" id="coOwnerLinks"></div>
+    </div>
+  </div>
+
+  <div class="emp-section-heading">Run This Quarter</div>
+  <p class="page-sub" style="margin-top:-8px;">One move per board meeting — most quarters grow the company, a few don't.</p>
+  <div class="action-grid" id="actionGrid"></div>
+  <div class="reset-wrap" style="margin-top:18px;">
+    <button class="reset-btn" id="resetCoBtn" type="button">Reset to Published Valuation</button>
+  </div>
+
+  <div class="emp-section-heading">Family Impact</div>
+  <div id="impactWrap"></div>
+
+  <div class="emp-section-heading">Boardroom Ledger</div>
+  <div class="log-feed" id="logFeed"></div>
+
+  <div class="empire-note">
+    This session lives in your browser only. Resetting this company, or the whole
+    empire from the Session tab, returns every figure to the values published on
+    companies.html, family.html and the Wealth Index.
+  </div>
+
+  <div class="session-link-row" style="margin-top:18px;">
+    <a class="session-link" href="../companies.html"><span>View public company record</span><span class="arrow">→</span></a>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-btn active" data-tab="empire" type="button" data-nav-href="index.html"><span class="nav-icon">🏛️</span>Empire</button>
+  <button class="nav-btn" data-tab="ledger" type="button" data-nav-href="index.html#tab=ledger"><span class="nav-icon">🏆</span>Ledger</button>
+  <button class="nav-btn" data-tab="shop" type="button" data-nav-href="index.html#tab=shop"><span class="nav-icon">🛍️</span>Shop</button>
+  <button class="nav-btn" data-tab="session" type="button" data-nav-href="index.html#tab=session"><span class="nav-icon">⚙️</span>Session</button>
+</div>
+
+<div class="shop-toast" id="shopToast"></div>
+
+<script src="../empire-data.js"></script>
+<script src="shop-catalog.js"></script>
+<script src="app.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>

@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Story — Mukisa</title>
 <meta name="description" content="The full Mukisa family story — from a school pitch to five companies and a city.">
@@ -11,6 +18,7 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand"><span class="mark">M</span> MUKISA</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">&#9789;</span></button>
     <button class="nav-toggle" aria-label="Menu">☰</button>
     <div class="nav-links">
       <a href="index.html" class="">Home</a>
@@ -19,6 +27,7 @@
       <a href="companies.html" class="">Companies</a>
       <a href="city.html" class="">Greater Masaka City</a>
       <a href="ranking.html" class="">Wealth Index</a>
+      <a href="empire/index.html">Empire Console</a>
     </div>
   </div>
 </nav>
@@ -212,6 +221,23 @@
 
 </section>
 
+<section class="section">
+  <div class="section-head reveal">
+    <div class="eyebrow">Two Years Later</div>
+    <h2>The breakout nobody priced in.</h2>
+  </div>
+  <p class="lede">M Technologies' AI division — M AI — had spent years as the quiet
+  half of Noah's company, overshadowed by M Entertainment's signings and headlines.
+  That changed fast. M AI's infrastructure became the backbone for a wave of
+  hyperscale AI buildouts across three continents, and M Enterprises' valuation
+  didn't just grow — it went vertical, past every other holding in the family,
+  Keith's included, past the family's own scale entirely. Two years after the
+  ledger below was first drawn up, Noah Mukisa's fortune alone is larger than
+  every other name on the world's real top ten combined. Every figure on this
+  site now reflects that shift — see how it lands next to the rest of the world
+  on the <a href="ranking.html" style="border-bottom:1px solid var(--gold);">Wealth Index</a>.</p>
+</section>
+
 <section class="section on-charcoal">
   <div class="section-inner" style="text-align:center;">
     <h2 style="color:var(--ivory);">Where the story is now</h2>
@@ -257,6 +283,8 @@
     </div>
   </div>
 </footer>
+<script src="empire-data.js"></script>
+<script src="empire-live.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

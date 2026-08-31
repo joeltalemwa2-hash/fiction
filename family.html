@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Family — Mukisa</title>
 <meta name="description" content="The nine members of the Mukisa family and their companies.">
@@ -11,6 +18,7 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand"><span class="mark">M</span> MUKISA</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">&#9789;</span></button>
     <button class="nav-toggle" aria-label="Menu">☰</button>
     <div class="nav-links">
       <a href="index.html" class="">Home</a>
@@ -19,6 +27,7 @@
       <a href="companies.html" class="">Companies</a>
       <a href="city.html" class="">Greater Masaka City</a>
       <a href="ranking.html" class="">Wealth Index</a>
+      <a href="empire/index.html">Empire Console</a>
     </div>
   </div>
 </nav>
@@ -43,7 +52,7 @@
           <div class="role">Age 57 · Father · Chairman, Mukisa Group</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$4.8B</span>
+            <span class="ledger mid" data-mk-member="joseph">$56.7B</span>
           </div>
         </div>
       </a>
@@ -54,7 +63,7 @@
           <div class="role">Age 55 · Mother · Chairwoman, Mukisa Foundation</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$4.7B</span>
+            <span class="ledger mid" data-mk-member="allen">$56.6B</span>
           </div>
         </div>
       </a>
@@ -65,7 +74,7 @@
           <div class="role">Age 35 · 1st Born · Co-Founder, Mukisa Sisters · Head, The Beauty Garage</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$15.6B</span>
+            <span class="ledger mid" data-mk-member="doreen">$73.7B</span>
           </div>
         </div>
       </a>
@@ -76,7 +85,7 @@
           <div class="role">Age 32 · 1st Born Son · Founder, CMI · Family Portfolio Manager</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$62.5B</span>
+            <span class="ledger mid" data-mk-member="collin">$143.2B</span>
           </div>
         </div>
       </a>
@@ -87,7 +96,7 @@
           <div class="role">Age 30 · 3rd Born · Founder, KMI · Forward</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$120.8B</span>
+            <span class="ledger mid" data-mk-member="keith">$242.3B</span>
           </div>
         </div>
       </a>
@@ -98,7 +107,7 @@
           <div class="role">Age 26 · 4th Born · Co-Founder, Mukisa Sisters · Head, Cosmetics</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$15.0B</span>
+            <span class="ledger mid" data-mk-member="rachel">$72.8B</span>
           </div>
         </div>
       </a>
@@ -109,7 +118,7 @@
           <div class="role">Age 25 · 5th Born · Co-Founder, Mukisa Sisters · Head, Fragrance (with LMHV)</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$14.9B</span>
+            <span class="ledger mid" data-mk-member="sarah">$72.6B</span>
           </div>
         </div>
       </a>
@@ -120,7 +129,7 @@
           <div class="role">Age 22 · 6th Born · Co-Founder, Mukisa Sisters · Head, Ready-to-Wear</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$14.8B</span>
+            <span class="ledger mid" data-mk-member="faith">$72.5B</span>
           </div>
         </div>
       </a>
@@ -131,7 +140,7 @@
           <div class="role">Age 18 · Last Born · Founder, M Enterprises · Forward</div>
           <div class="net">
             <div class="stat-label">Net Worth</div>
-            <span class="ledger mid">$59.4B</span>
+            <span class="ledger mid" data-mk-member="noah">$26.76T</span>
           </div>
         </div>
       </a>
@@ -174,6 +183,8 @@
     </div>
   </div>
 </footer>
+<script src="empire-data.js"></script>
+<script src="empire-live.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

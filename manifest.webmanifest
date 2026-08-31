@@ -1,0 +1,31 @@
+{
+  "name": "Mukisa — Empire Console",
+  "short_name": "Mukisa",
+  "description": "The Mukisa family record and Empire Console — manage KMI, CMI, M Enterprises, Mukisa Sisters and Mukisa Group, and watch the family's net worth update live.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8F6FC",
+  "theme_color": "#3E1F6B",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Empire Console",
+      "short_name": "Empire",
+      "url": "./empire/index.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Wealth Index",
+      "short_name": "Wealth Index",
+      "url": "./ranking.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

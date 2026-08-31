@@ -2,15 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('mukisa-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3E1F6B">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collin Mukisa — Mukisa</title>
 <meta name="description" content="Collin Mukisa — profile, story and net worth breakdown.">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-mk-owner="collin">
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand"><span class="mark">M</span> MUKISA</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">&#9789;</span></button>
     <button class="nav-toggle" aria-label="Menu">☰</button>
     <div class="nav-links">
       <a href="index.html" class="">Home</a>
@@ -19,6 +27,7 @@
       <a href="companies.html" class="">Companies</a>
       <a href="city.html" class="">Greater Masaka City</a>
       <a href="ranking.html" class="">Wealth Index</a>
+      <a href="empire/index.html">Empire Console</a>
     </div>
   </div>
 </nav>
@@ -29,7 +38,7 @@
     <h1>Collin Mukisa</h1>
     <p class="lede">Age 32 · Founder, CMI · Family Portfolio Manager</p>
     <div class="hero-stats">
-      <div><div class="stat-label">Net Worth</div><span class="ledger big">$62.5B</span></div>
+      <div><div class="stat-label">Net Worth</div><span class="ledger big" data-mk-member="collin">$143.2B</span></div>
       <div><div class="stat-label">Primary Holding</div><span class="ledger mid">CMI</span></div>
       <div><div class="stat-label">Family Rank</div><span class="ledger mid">#2 of 9</span></div>
     </div>
@@ -55,11 +64,11 @@
       <div class="eyebrow">Net Worth Breakdown</div>
       
     <div class="figures">
-      <div class="row"><span>CMI equity (90% ÷ shared where noted)</span><span class="v">$54.0B</span></div>
-      <div class="row"><span>Portfolio management premium</span><span class="v">$5.0B</span></div>
+      <div class="row"><span>CMI equity (90% ÷ shared where noted)</span><span class="v" data-mk-equity="cmi:0.9">$81.0B</span></div>
+      <div class="row"><span>Portfolio management premium</span><span class="v">$7.5B</span></div>
       
-      <div class="row"><span>Mukisa Group stake (10%)</span><span class="v">$3.47B</span></div>
-      <div class="row"><span><strong>Total net worth</strong></span><span class="v"><span class="ledger small">$62.5B</span></span></div>
+      <div class="row"><span>Mukisa Group stake (10%)</span><span class="v" data-mk-group-stake>$54.72B</span></div>
+      <div class="row"><span><strong>Total net worth</strong></span><span class="v"><span class="ledger small" data-mk-member="collin">$143.2B</span></span></div>
     </div>
       <div class="note" style="margin-top:20px;">
         Figures reflect this family's own valuations — see the
@@ -67,6 +76,69 @@
         for methodology.
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head reveal">
+    <div class="eyebrow">Lifestyle</div>
+    <h2>Where the ledger becomes a life.</h2>
+    <p class="lede">Collin manages the family's money for a living, so his collection is smaller than his brothers' — but by any other family's standard, it's still a fleet.</p>
+  </div>
+  <div class="grid cols-2">
+    <div class="reveal card lifestyle-card">
+      <span class="tag">Residence</span>
+      <div class="figures" data-mk-lifestyle-cat="residence" style="margin-top:14px;">
+        <div class="row"><span>The Masaka Residence, Greater Masaka City</span><span class="v">$150M</span></div>
+        <div class="row"><span>Copperbelt Lodge, near the CMI concessions</span><span class="v">$32M</span></div>
+        <div class="row"><span>Genève Apartment</span><span class="v">$38M</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+    <div class="reveal card lifestyle-card">
+      <span class="tag">Garage</span>
+      <div class="figures" data-mk-lifestyle-cat="garage" style="margin-top:14px;">
+        <div class="row"><span>Rols-Roice Sveeptale</span><span class="v">$13.5M</span></div>
+        <div class="row"><span>Bentli Continentale</span><span class="v">$420K</span></div>
+        <div class="row"><span>Range Royal Vantor</span><span class="v">$210K</span></div>
+        <div class="row"><span>Porshe Turbonova</span><span class="v">$260K</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+    <div class="reveal card lifestyle-card">
+      <span class="tag">Hangar</span>
+      <div class="figures" data-mk-lifestyle-cat="hangar" style="margin-top:14px;">
+        <div class="row"><span>Meridian Air 650</span><span class="v">$45M</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+    <div class="reveal card lifestyle-card">
+      <span class="tag">Harbor</span>
+      <div class="figures" data-mk-lifestyle-cat="harbor" style="margin-top:14px;">
+        <div class="row"><span>Tidewell 130</span><span class="v">$28M</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+    <div class="reveal card lifestyle-card" style="grid-column:1 / -1;">
+      <span class="tag">Collection</span>
+      <div class="figures" data-mk-lifestyle-cat="collection" style="margin-top:14px;">
+        <div class="row"><span>Watch collection</span><span class="v">$6M</span></div>
+        <div class="row"><span>Mining-era African art</span><span class="v">$14M</span></div>
+        <div class="mk-purchased-container"></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:28px;max-width:none;">
+    <div class="lifestyle-total">
+      <span class="lt-label">Lifestyle Assets, Total</span>
+      <span class="lt-val" data-mk-lifestyle-total>$327.4M</span>
+    </div>
+    Roughly <span data-mk-lifestyle-pct>0.52</span>% of net worth — the rest stays
+    invested in the family's companies and Mukisa Group. These figures don't affect net
+    worth or the Wealth Index, but they do update live — and instantly on this page — when
+    items are bought for Collin in the
+    <a href="empire/index.html#tab=shop" style="border-bottom:1px solid var(--gold);">Empire Console shop</a>.
+    <span data-mk-lifestyle-live-note style="display:none;color:var(--gold);"></span>
   </div>
 </section>
 
@@ -112,6 +184,8 @@
     </div>
   </div>
 </footer>
+<script src="empire-data.js"></script>
+<script src="empire-live.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
