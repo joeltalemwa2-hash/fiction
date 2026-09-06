@@ -18,28 +18,28 @@
     kmi: {
       id: 'kmi', name: 'KMI', full: 'Keith Mukisa Investments',
       sector: 'Public markets & growth equity', founded: 'Founded at 18',
-      value: 144e9, groupShare: 0.10,
+      value: 8.11e12, groupShare: 0.10,
       owners: [{ id: 'keith', share: 0.90 }],
       page: '../keith.html', pageLabel: "Keith's profile"
     },
     cmi: {
       id: 'cmi', name: 'CMI', full: 'Collin Mukisa Investments',
       sector: 'Mining, refining & civil engineering', founded: 'Founded on a weekly transfer',
-      value: 90e9, groupShare: 0.10,
+      value: 6.27e12, groupShare: 0.10,
       owners: [{ id: 'collin', share: 0.90 }],
       page: '../collin.html', pageLabel: "Collin's profile"
     },
     menterprises: {
       id: 'menterprises', name: 'M Enterprises', full: 'M Entertainment & M Technologies',
       sector: 'Entertainment, AI & manufacturing', founded: 'Founded on a weekly transfer',
-      value: 5e12, groupShare: 0.10,
+      value: 26.5e12, groupShare: 0.10,
       owners: [{ id: 'noah', share: 0.90 }],
       page: '../noah.html', pageLabel: "Noah's profile"
     },
     sisters: {
       id: 'sisters', name: 'Mukisa Sisters', full: 'Mukisa Sisters',
       sector: 'Beauty, fashion & fragrance', founded: 'Founded on a weekly transfer',
-      value: 78e9, groupShare: 0.10,
+      value: 3.4e12, groupShare: 0.10,
       owners: [
         { id: 'doreen', share: 0.225 }, { id: 'rachel', share: 0.225 },
         { id: 'sarah', share: 0.225 }, { id: 'faith', share: 0.225 }
@@ -49,22 +49,22 @@
     group: {
       id: 'group', name: 'Mukisa Group', full: 'Mukisa Group',
       sector: 'Holding company & independent investment', founded: 'The family policy',
-      independent: 16e9,
+      independent: 7.09e12,
       page: '../companies.html', pageLabel: 'Company record'
     }
   };
 
   // ---- Base members (non-company "premium" wealth, unaffected by sim) ---
   var BASE_MEMBERS = {
-    keith:  { name: 'Keith Mukisa',  premium: 58e9,   premiumLabel: 'Career earnings & endorsements' },
-    collin: { name: 'Collin Mukisa', premium: 7.5e9,  premiumLabel: 'Portfolio management premium' },
+    keith:  { name: 'Keith Mukisa',  premium: 58e10,   premiumLabel: 'Career earnings & endorsements' },
+    collin: { name: 'Collin Mukisa', premium: 7.5e10,  premiumLabel: 'Portfolio management premium' },
     noah:   { name: 'Noah Mukisa',   premium: 22.21e12, premiumLabel: 'Personal balance, share portfolio & digital assets' },
-    doreen: { name: 'Doreen Mukisa', premium: 1.4e9,  premiumLabel: 'Brand premium' },
-    rachel: { name: 'Rachel Mukisa', premium: 0.5e9,  premiumLabel: 'Brand premium' },
-    sarah:  { name: 'Sarah Mukisa',  premium: 0.35e9, premiumLabel: 'Brand premium' },
-    faith:  { name: 'Faith Mukisa',  premium: 0.18e9, premiumLabel: 'Brand premium' },
-    joseph: { name: 'Joseph Mukisa', premium: 1.5e9,  premiumLabel: "Chairman's oversight value", extra: 0.45e9, extraLabel: 'Accumulated family savings' },
-    allen:  { name: 'Allen Mukisa',  premium: 1.4e9,  premiumLabel: 'Foundation endowment oversight', extra: 0.45e9, extraLabel: 'Accumulated family savings' }
+    doreen: { name: 'Doreen Mukisa', premium: 1.4e10,  premiumLabel: 'Brand premium' },
+    rachel: { name: 'Rachel Mukisa', premium: 0.5e10,  premiumLabel: 'Brand premium' },
+    sarah:  { name: 'Sarah Mukisa',  premium: 0.35e10, premiumLabel: 'Brand premium' },
+    faith:  { name: 'Faith Mukisa',  premium: 0.18e10, premiumLabel: 'Brand premium' },
+    joseph: { name: 'Joseph Mukisa', premium: 1.5e10,  premiumLabel: "Chairman's oversight value", extra: 0.45e11, extraLabel: 'Accumulated family savings' },
+    allen:  { name: 'Allen Mukisa',  premium: 1.4e10,  premiumLabel: 'Foundation endowment oversight', extra: 0.45e11, extraLabel: 'Accumulated family savings' }
   };
 
   var MEMBER_ORDER = ['keith', 'collin', 'noah', 'doreen', 'rachel', 'sarah', 'faith', 'joseph', 'allen'];
@@ -74,9 +74,9 @@
   // These match the totals already printed on keith.html, collin.html, etc.
   // Shop purchases are added on top of these, never replacing them.
   var BASE_LIFESTYLE = {
-    keith: 1433350000, collin: 327390000, noah: 491600000,
-    doreen: 160130000, rachel: 129710000, sarah: 129710000, faith: 88710000,
-    joseph: 170665000, allen: 170665000
+    keith: 14333500000, collin: 3273900000, noah: 4916000000,
+    doreen: 1601300000, rachel: 1297100000, sarah: 1297100000, faith: 887100000,
+    joseph: 1706650000, allen: 1706650000
   };
   var LIFESTYLE_CATEGORIES = ['residence', 'garage', 'hangar', 'harbor', 'collection'];
   var LIFESTYLE_LABELS = { residence: 'Residence', garage: 'Garage', hangar: 'Hangar', harbor: 'Harbor', collection: 'Collection' };
