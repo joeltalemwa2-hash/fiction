@@ -128,7 +128,10 @@
   function renderLedgerList(container) {
     if (!container) return;
     container.innerHTML = '';
-    M.MEMBER_ORDER.forEach(function (id, i) {
+    var ranked = M.MEMBER_ORDER.slice().sort(function (a, b) {
+      return M.memberNetWorth(b) - M.memberNetWorth(a);
+    });
+    ranked.forEach(function (id, i) {
       var m = M.BASE_MEMBERS[id];
       var row = el('a', { class: 'bl-row' + (i < 3 ? ' owner' : ''), href: memberPage[id] });
       row.appendChild(el('div', { class: 'bl-rank' }, [txt(String(i + 1))]));
@@ -290,6 +293,7 @@
     var ledgerList = document.getElementById('billionairesList');
     var topEmpireEl = document.getElementById('topEmpireValue');
     var fortuneEl = document.getElementById('fortuneDisplay');
+    var marketSharesEl = document.getElementById('marketSharesHeld');
     var welcomeBack = document.getElementById('welcomeBack');
     var welcomeBackText = document.getElementById('welcomeBackText');
     var resetBtn = document.getElementById('resetAllBtn');
@@ -300,6 +304,14 @@
 
       if (topEmpireEl) topEmpireEl.textContent = M.fmt1(total);
       if (fortuneEl) fortuneEl.textContent = M.fmt1(total);
+      if (marketSharesEl && window.MUKISA_MARKET) {
+        var marketState = window.MUKISA_MARKET.load();
+        var shareCount = 0;
+        Object.keys(marketState.portfolio || {}).forEach(function (id) {
+          shareCount += marketState.portfolio[id] || 0;
+        });
+        marketSharesEl.textContent = shareCount.toLocaleString();
+      }
 
       if (M.hasChanges()) {
         var itemCount = 0;
@@ -354,6 +366,7 @@
         if (!M.hasChanges()) return;
         if (confirm('Reset every company, every net worth figure, and every Shop purchase back to the published baseline? This cannot be undone.')) {
           M.resetAll();
+          if (window.MUKISA_MARKET) window.MUKISA_MARKET.reset();
           draw();
           try { window.dispatchEvent(new StorageEvent('storage', { key: M.LIFESTYLE_KEY })); } catch (e) {}
         }

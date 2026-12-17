@@ -29,15 +29,17 @@
   function load() {
     try {
       var raw = global.localStorage.getItem(MARKET_KEY);
-      if (!raw) return { holdings: {}, portfolio: {}, cash: 1000000000, transactions: [] };
+      if (!raw) return { holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), transactions: [] };
       var state = JSON.parse(raw);
       state.holdings = state.holdings || {};
       state.portfolio = state.portfolio || {};
       state.transactions = state.transactions || [];
       state.cash = typeof state.cash === 'number' ? state.cash : 1000000000;
+      state.dividendEarned = typeof state.dividendEarned === 'number' ? state.dividendEarned : 0;
+      state.lastDividendAt = typeof state.lastDividendAt === 'number' ? state.lastDividendAt : Date.now();
       return state;
     } catch (e) {
-      return { holdings: {}, portfolio: {}, cash: 1000000000, transactions: [] };
+      return { holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), transactions: [] };
     }
   }
 
@@ -77,6 +79,7 @@
 
   function tick() {
     var state = load();
+    state = accrueDividends(state);
     Object.keys(holdings).forEach(function (id) {
       var item = getHolding(id);
       var move = (Math.random() - 0.48) * item.price * item.volatility;
@@ -102,12 +105,43 @@
     save(state);
   }
 
+  var DIVIDEND_PERIOD_MS = 3 * 60 * 60 * 1000;
+
+  function accrueDividends(state) {
+    state = state || load();
+    var now = Date.now();
+    var periods = Math.floor((now - state.lastDividendAt) / DIVIDEND_PERIOD_MS);
+    if (periods < 1) return state;
+
+    var paid = 0;
+    Object.keys(state.portfolio || {}).forEach(function (id) {
+      var count = state.portfolio[id] || 0;
+      var item = getHolding(id);
+      if (!count || !item) return;
+      var amount = count * item.price * (item.dividend / 100) * periods;
+      paid += amount;
+      state.cash += amount;
+      state.transactions.unshift({
+        type: 'dividend',
+        id: id,
+        count: count,
+        amount: amount,
+        ts: now
+      });
+    });
+    state.dividendEarned = (state.dividendEarned || 0) + paid;
+    state.lastDividendAt += periods * DIVIDEND_PERIOD_MS;
+    save(state);
+    return state;
+  }
+
   function applyMarketMove(id, pct) {
     if (!global.MUKISA) return;
     if (id === 'group') {
       var currentNAV = global.MUKISA.groupNAV();
       var independent = global.MUKISA.groupIndependent();
-      global.MUKISA.applyAction(id, (currentNAV * (1 + pct) - independent) / independent - 1);
+      var stakes = global.MUKISA.groupStakesHeld();
+      global.MUKISA.applyAction(id, (currentNAV * (1 + pct) - stakes) / independent - 1);
     } else {
       global.MUKISA.applyAction(id, pct);
     }
@@ -162,7 +196,7 @@
   }
 
   function reset() {
-    save({ holdings: {}, portfolio: {}, cash: 1000000000, transactions: [] });
+    save({ holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), transactions: [] });
   }
 
   global.MUKISA_MARKET = {
@@ -170,6 +204,8 @@
     load: load,
     getHolding: getHolding,
     applyMarketMove: applyMarketMove,
+    accrueDividends: accrueDividends,
+    dividendPeriodMs: DIVIDEND_PERIOD_MS,
     tick: tick,
     buy: buy,
     sell: sell,
