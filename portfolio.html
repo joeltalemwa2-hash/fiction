@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Mukisa Empire</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="market.css">
+</head>
+<body class="market-app">
+  <div class="market-ticker"><div class="market-ticker-track" id="market-ticker"></div></div>
+  <header class="market-console-header">
+    <a class="market-brand" href="index.html"><i>M</i><span>Mukisa</span><small>· CONSOLE</small></a>
+    <nav class="market-nav"><a href="empire/index.html">Empire</a><a href="market.html">Market</a><a class="active" href="portfolio.html">Portfolio</a><a href="empire/index.html#tab=ledger">Ledger</a><a href="empire/index.html#tab=shop">Shop</a></nav>
+    <button class="market-theme" type="button" aria-label="Toggle theme">☼</button>
+  </header>
+  <main class="market-main">
+    <h1 class="market-index-title">Your portfolio</h1>
+    <div class="details-card" id="portfolio-list"></div>
+  </main>
+  <script src="empire-data.js"></script>
+  <script src="market-engine.js"></script>
+  <script>
+    (function(){
+      var engine=MUKISA_MARKET, state=engine.load(), list=document.getElementById('portfolio-list');
+      var rows=Object.keys(state.portfolio).filter(function(id){return state.portfolio[id]>0;}).map(function(id){
+        var item=engine.getHolding(id);
+        var count=state.portfolio[id];
+        return '<a class="market-row" href="market/'+id+'/index.html"><div><h2>'+item.name+'</h2><p>'+count.toLocaleString()+' shares</p></div><div class="market-quote"><strong>$'+(item.price*count).toLocaleString(undefined,{maximumFractionDigits:2})+'</strong></div></a>';
+      });
+      list.innerHTML=rows.length?rows.join(''):'<p>No shares held yet. Open the stock market to buy a position.</p><p><a href="market.html" style="color:#b8a7df">Open the stock market →</a></p>';
+    })();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* MUKISA — service worker. Bump CACHE_VERSION whenever any cached file changes
    so returning visitors pick up the update instead of a stale copy. */
-var CACHE_VERSION = 'mukisa-v1';
+var CACHE_VERSION = 'mukisa-v3';
 
 var SHELL = [
   './',
@@ -9,6 +9,10 @@ var SHELL = [
   './joseph.html', './allen.html', './doreen.html', './collin.html',
   './keith.html', './rachel.html', './sarah.html', './faith.html', './noah.html',
   './styles.css', './script.js', './empire-data.js', './empire-live.js',
+  './market.html', './portfolio.html', './market.css', './market-engine.js', './market-list.js', './market-detail.js',
+  './market/kmi/index.html', './market/cmi/index.html', './market/menterprises/index.html',
+  './market/sisters/index.html', './market/group/index.html',
+  './assets/kmi.png', './assets/cmi.png', './assets/ment.png', './assets/sisters.png', './assets/group.png',
   './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/apple-touch-icon.png',
   './empire/index.html', './empire/manage.html', './empire/empire.css', './empire/app.js'

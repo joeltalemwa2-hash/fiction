@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock market | Mukisa Empire</title>
+  <meta name="theme-color" content="#1b1f4f">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="market.css">
+</head>
+<body class="market-app">
+  <div class="market-ticker"><div class="market-ticker-track" id="market-ticker"></div></div>
+  <header class="market-console-header">
+    <a class="market-brand" href="index.html"><i>M</i><span>Mukisa</span><small>· CONSOLE</small></a>
+    <nav class="market-nav">
+      <a href="empire/index.html">Empire</a>
+      <a class="active" href="market.html">Market</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="empire/index.html#tab=ledger">Ledger</a>
+      <a href="empire/index.html#tab=shop">Shop</a>
+    </nav>
+    <button class="market-theme" type="button" aria-label="Toggle theme">☼</button>
+  </header>
+  <main class="market-main">
+    <h1 class="market-index-title">Stock market</h1>
+    <div class="market-filters" role="toolbar" aria-label="Sort stocks">
+      <button type="button" class="active" data-sort="highest-dividend">Highest dividend</button>
+      <button type="button" data-sort="lowest-dividend">Lowest dividend</button>
+      <button type="button" data-sort="cheap-first">Cheap first</button>
+      <button type="button" data-sort="expensive-first">Expensive first</button>
+      <button type="button" data-sort="top-gainers">Top gainers</button>
+    </div>
+    <div class="market-list" id="market-list"></div>
+  </main>
+  <script src="empire-data.js"></script>
+  <script src="market-engine.js"></script>
+  <script src="market-list.js"></script>
+</body>
+</html>
