@@ -1,6 +1,6 @@
 /* MUKISA — service worker. Bump CACHE_VERSION whenever any cached file changes
    so returning visitors pick up the update instead of a stale copy. */
-var CACHE_VERSION = 'mukisa-v6-market-interface';
+var CACHE_VERSION = 'mukisa-v7-market-interface';
 
 var SHELL = [
   './',
@@ -50,15 +50,14 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return; // let cross-origin (fonts CDN) pass straight through
 
   event.respondWith(
-    caches.match(req).then(function (cached) {
-      var network = fetch(req).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(CACHE_VERSION).then(function (cache) { cache.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return cached; });
-      return cached || network;
+    fetch(req).then(function (res) {
+      if (res && res.status === 200) {
+        var copy = res.clone();
+        caches.open(CACHE_VERSION).then(function (cache) { cache.put(req, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req);
     })
   );
 });
