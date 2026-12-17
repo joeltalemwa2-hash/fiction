@@ -24,7 +24,9 @@
     '<div><dt>Dividend yield in the period*</dt><dd>' + item.dividend.toFixed(2) + ' %<small>*Period = 3 hours</small></dd></div>' +
     '<div><dt>Company capitalization</dt><dd id="market-cap"></dd></div>' +
     '<div><dt>Number of available shares</dt><dd id="available-shares"></dd></div>' +
-    '<div><dt>Total issued shares</dt><dd id="total-shares"></dd></div></dl></section>' +
+    '<div><dt>Total issued shares</dt><dd id="total-shares"></dd></div>' +
+    '<div><dt>Dividends earned</dt><dd id="dividend-earned"></dd></div></dl></section>' +
+    '<section class="details-card"><h2>Owner impact</h2><dl><div><dt>' + item.owner + '</dt><dd id="owner-impact"></dd></div></dl></section>' +
     '<section class="board-card"><h2>Board decisions</h2><div class="board-options">' +
     '<button type="button" data-effect="0.018">Open a new position<small>+0.5% to +3.5% this quarter</small></button>' +
     '<button type="button" data-effect="0.012">Exit a mature holding<small>+0.2% to +2.0% this quarter</small></button>' +
@@ -45,6 +47,7 @@
   }
 
   function refreshDetails() {
+    if (engine.accrueDividends) engine.accrueDividends();
     item = engine.getHolding(id);
     var state = engine.load();
     document.getElementById('live-price').textContent = '$ ' + item.price.toFixed(2);
@@ -52,6 +55,11 @@
     document.getElementById('market-cap').textContent = '$' + (item.price * item.totalShares).toLocaleString(undefined, { maximumFractionDigits: 2 });
     document.getElementById('available-shares').textContent = item.availableShares.toLocaleString();
     document.getElementById('total-shares').textContent = item.totalShares.toLocaleString();
+    document.getElementById('dividend-earned').textContent = '$' + (state.dividendEarned || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    var ownerValue = window.MUKISA && id === 'group'
+      ? window.MUKISA.groupNAV()
+      : window.MUKISA ? window.MUKISA.currentCompanyValue(id) : 0;
+    document.getElementById('owner-impact').textContent = window.MUKISA ? window.MUKISA.fmt1(ownerValue) : '$0';
     document.getElementById('cash-label').textContent = '$' + state.cash.toLocaleString(undefined, { maximumFractionDigits: 0 }) + ' cash';
   }
 
