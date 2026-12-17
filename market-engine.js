@@ -29,17 +29,18 @@
   function load() {
     try {
       var raw = global.localStorage.getItem(MARKET_KEY);
-      if (!raw) return { holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), transactions: [] };
+      if (!raw) return { holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), board: {}, transactions: [] };
       var state = JSON.parse(raw);
       state.holdings = state.holdings || {};
       state.portfolio = state.portfolio || {};
       state.transactions = state.transactions || [];
+      state.board = state.board || {};
       state.cash = typeof state.cash === 'number' ? state.cash : 1000000000;
       state.dividendEarned = typeof state.dividendEarned === 'number' ? state.dividendEarned : 0;
       state.lastDividendAt = typeof state.lastDividendAt === 'number' ? state.lastDividendAt : Date.now();
       return state;
     } catch (e) {
-      return { holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), transactions: [] };
+      return { holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), board: {}, transactions: [] };
     }
   }
 
@@ -196,7 +197,53 @@
   }
 
   function reset() {
-    save({ holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), transactions: [] });
+    save({ holdings: {}, portfolio: {}, cash: 1000000000, dividendEarned: 0, lastDividendAt: Date.now(), board: {}, transactions: [] });
+  }
+
+  var BOARD_COOLDOWN_MS = 6000;
+
+  function getBoardDecisionState(id) {
+    var state = load();
+    var record = state.board[id] || null;
+    var remaining = record ? Math.max(0, record.nextAt - Date.now()) : 0;
+    return {
+      active: remaining > 0,
+      remainingMs: remaining,
+      label: record ? record.label : '',
+      at: record ? record.at : 0
+    };
+  }
+
+  function applyBoardDecision(id, move, label) {
+    var state = load();
+    var record = state.board[id] || null;
+    if (record && record.nextAt > Date.now()) {
+      return { ok: false, remainingMs: record.nextAt - Date.now() };
+    }
+    var item = getHolding(id);
+    var previous = item.price;
+    if (global.MUKISA) {
+      applyMarketMove(id, move);
+      item.price = publishedValue(id) / item.totalShares;
+    } else {
+      item.price = Math.max(1, item.price * (1 + move));
+    }
+    item.change = item.price - previous;
+    item.percent = previous ? item.change / previous * 100 : 0;
+    item.history = item.history.slice(-179).concat(item.price);
+    state.holdings[id] = {
+      price: item.price,
+      change: item.change,
+      percent: item.percent,
+      totalShares: item.totalShares,
+      availableShares: item.availableShares,
+      history: item.history
+    };
+    var now = Date.now();
+    state.board[id] = { at: now, nextAt: now + BOARD_COOLDOWN_MS, label: label };
+    state.transactions.unshift({ type: 'board', id: id, label: label, move: move, ts: now });
+    save(state);
+    return { ok: true, holding: getHolding(id) };
   }
 
   global.MUKISA_MARKET = {
@@ -209,6 +256,9 @@
     tick: tick,
     buy: buy,
     sell: sell,
-    reset: reset
+    reset: reset,
+    boardCooldownMs: BOARD_COOLDOWN_MS,
+    getBoardDecisionState: getBoardDecisionState,
+    applyBoardDecision: applyBoardDecision
   };
 })(window);

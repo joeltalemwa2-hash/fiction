@@ -1,6 +1,6 @@
 /* MUKISA — service worker. Bump CACHE_VERSION whenever any cached file changes
    so returning visitors pick up the update instead of a stale copy. */
-var CACHE_VERSION = 'mukisa-v5';
+var CACHE_VERSION = 'mukisa-v6-market-interface';
 
 var SHELL = [
   './',
@@ -17,6 +17,7 @@ var SHELL = [
   './family/sarah/index.html', './family/faith/index.html', './family/noah/index.html',
   './market/kmi/index.html', './market/cmi/index.html', './market/menterprises/index.html',
   './market/sisters/index.html', './market/group/index.html',
+  './market/mukisa-sisters/index.html', './market/mukisa-group/index.html',
   './assets/kmi.png', './assets/cmi.png', './assets/ment.png', './assets/sisters.png', './assets/group.png',
   './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/apple-touch-icon.png',
