@@ -5,7 +5,7 @@
 
   function renderTicker() {
     var ticker = document.getElementById('market-ticker');
-    var html = '';
+    var html = '<span><b>MASAKA CITY</b> 7M people · 0% unemployment</span>';
     Object.keys(engine.holdings).forEach(function (id) {
       var item = engine.getHolding(id);
       var cls = item.change >= 0 ? 'up' : 'down';
