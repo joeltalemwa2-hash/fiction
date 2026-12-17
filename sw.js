@@ -1,6 +1,6 @@
 /* MUKISA — service worker. Bump CACHE_VERSION whenever any cached file changes
    so returning visitors pick up the update instead of a stale copy. */
-var CACHE_VERSION = 'mukisa-v7-market-interface';
+var CACHE_VERSION = 'mukisa-v8-market-interface';
 
 var SHELL = [
   './',
